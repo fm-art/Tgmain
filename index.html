@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Velvet Nights | Exclusive Lounge</title>
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      background: #0b0710;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* subtle animated gradient background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, #2d1a3a 0%, #0b0710 65%);
+      z-index: -2;
+    }
+
+    /* elegant noise/grain texture overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wNCIgLz48L3N2Zz4=');
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .card {
+      max-width: 580px;
+      width: 100%;
+      background: rgba(18, 12, 25, 0.75);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 215, 150, 0.18);
+      border-radius: 3.5rem;
+      padding: 2.8rem 2.2rem 2.4rem;
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(220, 170, 110, 0.2), 0 0 60px rgba(180, 100, 220, 0.15);
+      text-align: center;
+      color: #f3e9d2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(235, 180, 120, 0.35), 0 0 90px rgba(200, 120, 240, 0.2);
+    }
+
+    .logo-area {
+      margin-bottom: 1.8rem;
+    }
+
+    .crown-icon {
+      font-size: 3.8rem;
+      color: #e6b87b;
+      filter: drop-shadow(0 0 14px rgba(230, 160, 80, 0.7));
+      background: linear-gradient(145deg, #f5e0c0, #c79a5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #f7e5c2 10%, #d4a373 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      word-spacing: 6px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #cbb295;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border-top: 1px dashed rgba(212, 163, 115, 0.45);
+      border-bottom: 1px dashed rgba(212, 163, 115, 0.45);
+      display: inline-block;
+      padding: 0.5rem 1.8rem;
+      margin-top: 0.2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .age-badge {
+      background: rgba(200, 130, 70, 0.15);
+      border: 1px solid #c8965c;
+      border-radius: 40px;
+      padding: 0.4rem 1.8rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #efd5b3;
+      margin: 1.7rem auto 1.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(8px);
+      text-transform: uppercase;
+    }
+
+    .age-badge i {
+      color: #e6a861;
+      font-size: 1rem;
+    }
+
+    .description {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #d8c4aa;
+      margin: 1.3rem 0 2.2rem;
+      padding: 0 0.6rem;
+      font-weight: 300;
+      text-shadow: 0 1px 2px black;
+    }
+
+    .description i {
+      color: #dba870;
+      margin: 0 4px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 1.8rem;
+      margin: 1.8rem 0 2.4rem;
+      color: #ddc7a8;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    .features span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(25, 16, 30, 0.6);
+      padding: 0.4rem 1.1rem;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(205, 155, 100, 0.3);
+    }
+
+    .features i {
+      color: #cf9f6b;
+      font-size: 0.9rem;
+    }
+
+    /* Telegram button - prominent and elegant */
+    .telegram-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      background: #1e1228;
+      border: 2px solid #b5824e;
+      border-radius: 60px;
+      padding: 1rem 2.2rem;
+      margin: 0.8rem 0 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fbead7;
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, rgba(40, 22, 45, 0.9) 0%, rgba(20, 9, 22, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 22px rgba(180, 110, 40, 0.25), 0 0 0 1px rgba(235, 180, 100, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .telegram-button i {
+      font-size: 2rem;
+      color: #e2b473;
+      filter: drop-shadow(0 0 8px #b47b44);
+      transition: transform 0.2s;
+    }
+
+    .telegram-button:hover {
+      background: linear-gradient(135deg, #3a2440 0%, #1c0e1c 100%);
+      border-color: #dba15a;
+      box-shadow: 0 12px 30px rgba(210, 140, 50, 0.5), 0 0 15px rgba(230, 180, 100, 0.6);
+      transform: scale(1.02);
+      color: #ffffff;
+    }
+
+    .telegram-button:hover i {
+      transform: rotate(15deg);
+      color: #f5c284;
+    }
+
+    .telegram-button::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: -20px;
+      width: 50px;
+      height: 120%;
+      background: rgba(255, 225, 170, 0.25);
+      transform: rotate(25deg);
+      transition: 0.7s;
+      filter: blur(5px);
+      opacity: 0;
+    }
+
+    .telegram-button:hover::after {
+      opacity: 0.5;
+      left: 120%;
+    }
+
+    .disclaimer {
+      font-size: 0.7rem;
+      color: #9b8a7a;
+      margin-top: 2rem;
+      letter-spacing: 0.8px;
+      border-top: 1px solid rgba(170, 130, 90, 0.3);
+      padding-top: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .disclaimer i {
+      color: #b2956e;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .card {
+        padding: 2.2rem 1.4rem 2rem;
+        border-radius: 2.8rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .telegram-button {
+        font-size: 1.2rem;
+        padding: 0.9rem 1.8rem;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-area">
+      <i class="fas fa-crown crown-icon"></i>
+      <h1>VELVET SECRETS</h1>
+      <div class="subtitle">exclusive lounge</div>
+    </div>
+
+    <div class="age-badge">
+      <i class="fas fa-lock"></i> 21+ only <i class="fas fa-star"></i>
+    </div>
+
+    <p class="description">
+      <i class="fas fa-quote-left"></i> 
+      Step into a world of curated <strong>temptation</strong> and <strong>desire</strong>.
+      Premium adult content, sensual aesthetics, and a private community
+      for those who appreciate the finer, forbidden pleasures.
+      <i class="fas fa-quote-right"></i>
+    </p>
+
+    <div class="features">
+      <span><i class="fas fa-eye"></i> HD exclusives</span>
+      <span><i class="fas fa-fire"></i> daily drops</span>
+      <span><i class="fas fa-user-shield"></i> discreet</span>
+      <span><i class="fas fa-comment-dots"></i> chat</span>
+    </div>
+
+    <!-- MAIN TELEGRAM BUTTON - with your specific channel link -->
+    <a href="https://t.me/+0b0HYvjcxGg3ODRl" target="_blank" rel="noopener noreferrer" class="telegram-button" id="telegramJoinBtn">
+      <i class="fab fa-telegram-plane"></i> JOIN TELEGRAM <i class="fas fa-arrow-right"></i>
+    </a>
+
+    <div class="disclaimer">
+      <i class="fas fa-exclamation-triangle"></i> 
+      By entering, you confirm you are 21+ and agree to view adult material.
+      <i class="fas fa-shield-alt"></i>
+    </div>
+  </div>
+
+  <!-- subtle interactive confirmation for button -->
+  <script>
+    (function() {
+      const telegramBtn = document.getElementById('telegramJoinBtn');
+      
+      if (telegramBtn) {
+        telegramBtn.addEventListener('click', function(e) {
+          // The link works normally. This is just for potential analytics.
+          console.log('User clicked join Telegram – directing to adult content channel.');
+          // You can add additional tracking or confirmation logic here if needed.
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
